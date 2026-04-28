@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%; height: 100%;
+  background: #07090F;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+input, textarea { -webkit-appearance: none; font-family: 'DM Sans', sans-serif; }
+input[type=range] { -webkit-appearance: none; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.1); }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px;
+  border-radius: 50%; background: #C8FF00; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(200,255,0,0.4);
+}
+
+/* ── Screen transition animations ── */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+@keyframes slideInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.94); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1);   }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes countUp {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+@keyframes barGrow {
+  from { width: 0%; }
+}
+@keyframes ripple {
+  0%   { transform: scale(0);   opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0;   }
+}
+
+.screen-enter       { animation: slideInRight 0.28s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.screen-enter-left  { animation: slideInLeft  0.28s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.screen-enter-up    { animation: slideInUp    0.24s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.screen-fade        { animation: fadeIn       0.22s ease both; }
+.screen-scale       { animation: scaleIn      0.22s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* Animations toggle */
+.no-animations *, .no-animations *::before, .no-animations *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Compact mode — reduce vertical padding on cards */
+.compact .card-padded { padding-top: 10px !important; padding-bottom: 10px !important; }
+
+/* Skeleton loader */
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.8; }
+}
+.skeleton {
+  background: rgba(128,128,128,0.15);
+  border-radius: 8px;
+  animation: skeletonPulse 1.4s ease infinite;
+}
